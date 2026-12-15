@@ -10,7 +10,9 @@
   "author": "Meilan Ulfia Nurfari'ah",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.22.3"
   }
 }
