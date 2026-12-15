@@ -1,0 +1,16 @@
+{
+  "name": "klinik-ios-api",
+  "version": "1.0.0",
+  "description": "REST API Klinik iOS",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --watch --env-file=.env src/index.js"
+  },
+  "author": "Meilan Ulfia Nurfari'ah",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.22.3"
+  }
+}
