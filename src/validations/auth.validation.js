@@ -1,5 +1,6 @@
-const POLA_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const POLA_EMAIL = /^[A-Za-z0-9]+(?:[._%+-][A-Za-z0-9]+)*@[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*(?:\.[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)*\.[A-Za-z]{2,}$/;
 const POLA_NO_HP = /^08\d{8,11}$/;
+const POLA_NAMA = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
 // Mengambil teks yang sudah dirapikan, atau string kosong jika bukan teks
 const teks = (nilai) => (typeof nilai === 'string' ? nilai.trim() : '');
@@ -9,7 +10,7 @@ const tolak = (res, pesan) => res.status(400).json({ success: false, message: pe
 
 // Validasi isian registrasi pelanggan
 exports.registrasi = (req, res, next) => {
-  const nama = teks(req.body.nama);
+  const nama = teks(req.body.nama).replace(/\s+/g, ' ');
   const email = teks(req.body.email).toLowerCase();
   const noHp = teks(req.body.no_hp);
   const kataSandi = typeof req.body.kata_sandi === 'string' ? req.body.kata_sandi : '';
@@ -17,6 +18,9 @@ exports.registrasi = (req, res, next) => {
 
   if (!nama) return tolak(res, 'Nama lengkap wajib diisi');
   if (nama.length < 3 || nama.length > 100) return tolak(res, 'Nama lengkap harus 3–100 karakter');
+  if (!POLA_NAMA.test(nama)) {
+    return tolak(res, 'Nama lengkap hanya boleh berisi huruf dan spasi');
+  }
   if (!email) return tolak(res, 'Email wajib diisi');
   if (email.length > 100 || !POLA_EMAIL.test(email)) return tolak(res, 'Format email tidak valid');
   if (!noHp) return tolak(res, 'Nomor HP wajib diisi');
