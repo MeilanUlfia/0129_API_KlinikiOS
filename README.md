@@ -94,3 +94,4 @@ Berikut adalah linimasa pengembangan REST API Klinik iOS berdasarkan riwayat git
 - **Setup Database** (`e924e44`): Skema MySQL `klinik_ios` berisi tabel pengguna, perangkat, layanan, sparepart, pengaduan, invoice, dan tabel refresh token.
 - **Setup Project Express** (`391f885`, `eca6720`): Inisialisasi project, `.gitignore`, dan koneksi database dengan mysql2.
 - **Autentikasi** (`a6fcf6e`, `3d3856d`, `866c74a`, `1a342c9`, `89e8108`, `0f18cf5`): Registrasi, login, refresh token, logout, profil, middleware token dan peran, serta seeder akun Admin.
+- **Validasi Registrasi** (`50611f9`): Nama lengkap hanya boleh berisi huruf dan spasi, spasi berlebih dirapikan, dan format email diperketat agar sama dengan aplikasi Android.
