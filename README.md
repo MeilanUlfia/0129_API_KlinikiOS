@@ -7,7 +7,7 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 | Mata kuliah | Pengembangan Aplikasi Mobile (Project Akhir 2026) |
 | Pembuat | Meilan Ulfia Nurfari'ah (20240140129) |
 | Repo aplikasi mobile | [0129_KlinikiOS](https://github.com/MeilanUlfia/0129_KlinikiOS) |
-| Status | Pengembangan (autentikasi selesai) |
+| Status | Pengembangan (autentikasi dan data master selesai) |
 
 ## 1. Teknologi
 
@@ -32,6 +32,7 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 │   ├── middlewares
 │   ├── routes/v1
 │   ├── services
+│   ├── utils
 │   ├── validations
 │   └── index.js
 ├── .env.example
@@ -72,6 +73,21 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 | POST | `/auth/refresh` | Meminta access token baru | Tidak |
 | GET | `/auth/profil` | Melihat profil pengguna | Ya |
 | POST | `/auth/logout` | Logout dan menghapus refresh token | Ya |
+| GET | `/perangkat` | Daftar perangkat, query `cari` dan `kategori` | Ya |
+| GET | `/perangkat/:id` | Detail perangkat | Ya (Admin) |
+| POST | `/perangkat` | Menambah perangkat | Ya (Admin) |
+| PUT | `/perangkat/:id` | Mengubah perangkat | Ya (Admin) |
+| DELETE | `/perangkat/:id` | Menghapus perangkat yang tidak dipakai sparepart atau pengaduan | Ya (Admin) |
+| GET | `/layanan` | Daftar layanan, query `cari` | Ya (Admin) |
+| GET | `/layanan/:id` | Detail layanan | Ya (Admin) |
+| POST | `/layanan` | Menambah layanan | Ya (Admin) |
+| PUT | `/layanan/:id` | Mengubah layanan | Ya (Admin) |
+| DELETE | `/layanan/:id` | Menghapus layanan yang tidak dipakai sparepart atau pengaduan | Ya (Admin) |
+| GET | `/sparepart` | Daftar sparepart, query `cari`, `id_perangkat`, dan `id_layanan` | Ya (Admin) |
+| GET | `/sparepart/:id` | Detail sparepart | Ya (Admin) |
+| POST | `/sparepart` | Menambah sparepart | Ya (Admin) |
+| PUT | `/sparepart/:id` | Mengubah sparepart | Ya (Admin) |
+| DELETE | `/sparepart/:id` | Menghapus sparepart | Ya (Admin) |
 
 Format respons:
 
@@ -95,3 +111,12 @@ Berikut adalah linimasa pengembangan REST API Klinik iOS berdasarkan riwayat git
 - **Setup Project Express** (`391f885`, `eca6720`): Inisialisasi project, `.gitignore`, dan koneksi database dengan mysql2.
 - **Autentikasi** (`a6fcf6e`, `3d3856d`, `866c74a`, `1a342c9`, `89e8108`, `0f18cf5`): Registrasi, login, refresh token, logout, profil, middleware token dan peran, serta seeder akun Admin.
 - **Validasi Registrasi** (`50611f9`): Nama lengkap hanya boleh berisi huruf dan spasi, spasi berlebih dirapikan, dan format email diperketat agar sama dengan aplikasi Android.
+
+### 🗓️ Minggu 8 (28 Desember 2026 – 3 Januari 2027)
+
+- **Fungsi Bantu Bersama** (`0388677`): Folder `utils` berisi fungsi pembuat error, perapian teks, pemeriksaan id, aturan nama data master, dan pola pencarian.
+- **Kelola Perangkat** (`72fa5ee`, `5b6423b`, `19f7180`): Validasi, service, controller, dan route perangkat dengan pencarian nama model dan filter kategori. Perangkat dapat dilihat Admin dan Pelanggan, sedangkan tambah, ubah, dan hapus hanya untuk Admin.
+- **Kelola Layanan** (`f4bfb7c`, `a057393`, `4895dcc`): Validasi nama layanan 3–100 karakter dan biaya jasa Rp1.000–Rp10.000.000, pencarian nama layanan, serta penolakan nama yang sudah terdaftar.
+- **Kelola Sparepart** (`f88ee75`, `74df19d`, `ebc7e66`): Validasi nama sparepart 3–150 karakter dan harga Rp1–Rp50.000.000, pencarian nama, filter perangkat dan layanan, serta penolakan kombinasi perangkat dan layanan yang sudah memiliki sparepart.
+- **Pendaftaran Route** (`d36b6c8`): Route perangkat, layanan, dan sparepart di `routes/v1`.
+- **Pengujian REST Client**: Tambah, lihat, dan cari data, data tidak valid, data duplikat, hapus perangkat yang masih dipakai sparepart, serta penolakan akses Pelanggan ke endpoint khusus Admin.
