@@ -1,13 +1,5 @@
 const AuthService = require('../services/auth.service');
-
-// Mengirim respons error sesuai kode status dari service
-const kirimError = (res, error) => {
-  if (!error.status) console.error(error);
-  res.status(error.status || 500).json({
-    success: false,
-    message: error.status ? error.message : 'Terjadi kesalahan pada server',
-  });
-};
+const { kirimError } = require('../utils/helper');
 
 // Registrasi akun pelanggan baru
 exports.registrasi = async (req, res) => {

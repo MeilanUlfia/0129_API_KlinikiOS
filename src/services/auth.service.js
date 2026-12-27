@@ -2,16 +2,10 @@ const bcrypt = require('bcrypt');
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const pool = require('../config/database');
+const { buatError } = require('../utils/helper');
 
 const MASA_ACCESS_TOKEN = '15m';
 const MASA_REFRESH_TOKEN_HARI = 7;
-
-// Membuat error beserta kode status HTTP
-const buatError = (status, pesan) => {
-  const error = new Error(pesan);
-  error.status = status;
-  return error;
-};
 
 // Membuat access token JWT berumur 15 menit
 const buatAccessToken = (pengguna) =>

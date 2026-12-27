@@ -1,16 +1,12 @@
+const { tolak, teks, rapikan } = require('../utils/helper');
+
 const POLA_EMAIL = /^[A-Za-z0-9]+(?:[._%+-][A-Za-z0-9]+)*@[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*(?:\.[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)*\.[A-Za-z]{2,}$/;
 const POLA_NO_HP = /^08\d{8,11}$/;
 const POLA_NAMA = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
 
-// Mengambil teks yang sudah dirapikan, atau string kosong jika bukan teks
-const teks = (nilai) => (typeof nilai === 'string' ? nilai.trim() : '');
-
-// Mengirim respons 400 dengan pesan kesalahan
-const tolak = (res, pesan) => res.status(400).json({ success: false, message: pesan });
-
 // Validasi isian registrasi pelanggan
 exports.registrasi = (req, res, next) => {
-  const nama = teks(req.body.nama).replace(/\s+/g, ' ');
+  const nama = rapikan(req.body.nama);
   const email = teks(req.body.email).toLowerCase();
   const noHp = teks(req.body.no_hp);
   const kataSandi = typeof req.body.kata_sandi === 'string' ? req.body.kata_sandi : '';
