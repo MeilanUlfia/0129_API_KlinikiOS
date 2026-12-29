@@ -7,7 +7,7 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 | Mata kuliah | Pengembangan Aplikasi Mobile (Project Akhir 2026) |
 | Pembuat | Meilan Ulfia Nurfari'ah (20240140129) |
 | Repo aplikasi mobile | [0129_KlinikiOS](https://github.com/MeilanUlfia/0129_KlinikiOS) |
-| Status | Pengembangan (autentikasi dan data master selesai) |
+| Status | Seluruh endpoint selesai dan diuji |
 
 ## 1. Teknologi
 
@@ -18,6 +18,7 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 | Database | MySQL 8 (Laragon) dengan mysql2 |
 | Autentikasi | jsonwebtoken (access token 15 menit), refresh token 7 hari |
 | Hash kata sandi | bcrypt |
+| Unggah foto | multer (JPG/PNG, maksimal 4 MB) |
 
 ## 2. Struktur Folder
 
@@ -35,6 +36,7 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 │   ├── utils
 │   ├── validations
 │   └── index.js
+├── uploads (foto pengaduan, tidak di-commit)
 ├── .env.example
 └── package.json
 ```
@@ -88,6 +90,21 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 | POST | `/sparepart` | Menambah sparepart | Ya (Admin) |
 | PUT | `/sparepart/:id` | Mengubah sparepart | Ya (Admin) |
 | DELETE | `/sparepart/:id` | Menghapus sparepart | Ya (Admin) |
+| GET | `/pengaduan` | Daftar pengaduan, query `cari` dan `status`; Pelanggan hanya melihat miliknya | Ya |
+| GET | `/pengaduan/ringkasan` | Jumlah pengaduan per status | Ya (Admin) |
+| GET | `/pengaduan/:id` | Detail pengaduan; Pelanggan hanya miliknya | Ya |
+| POST | `/pengaduan` | Membuat pengaduan (multipart, foto opsional) | Ya (Pelanggan) |
+| PUT | `/pengaduan/:id` | Mengubah pengaduan berstatus Diadukan, termasuk ganti atau hapus foto | Ya (Pelanggan) |
+| DELETE | `/pengaduan/:id` | Menghapus pengaduan berstatus Diadukan | Ya (Pelanggan) |
+| GET | `/pengaduan/:id/cek-sparepart` | Cek sparepart untuk perangkat pengaduan dan query `id_layanan` | Ya (Admin) |
+| PUT | `/pengaduan/:id/analisis` | Menetapkan status Tidak Bisa Ditangani atau Perlu Cek Langsung | Ya (Admin) |
+| GET | `/invoice` | Daftar invoice, query `cari` (nomor invoice atau nama pelanggan) | Ya (Admin) |
+| GET | `/invoice/:id` | Detail invoice; Pelanggan hanya miliknya | Ya |
+| POST | `/invoice` | Menerbitkan invoice dan mengubah status menjadi Bisa Ditangani | Ya (Admin) |
+| PUT | `/invoice/:id` | Mengubah biaya invoice dengan alasan perubahan | Ya (Admin) |
+| DELETE | `/invoice/:id` | Menghapus invoice dan mengembalikan status ke Diadukan | Ya (Admin) |
+
+Foto pengaduan dapat dibuka melalui `http://localhost:3000/uploads/pengaduan/<nama-file>`.
 
 Format respons:
 
@@ -120,3 +137,9 @@ Berikut adalah linimasa pengembangan REST API Klinik iOS berdasarkan riwayat git
 - **Kelola Sparepart** (`f88ee75`, `74df19d`, `ebc7e66`): Validasi nama sparepart 3–150 karakter dan harga Rp1–Rp50.000.000, pencarian nama, filter perangkat dan layanan, serta penolakan kombinasi perangkat dan layanan yang sudah memiliki sparepart.
 - **Pendaftaran Route** (`d36b6c8`): Route perangkat, layanan, dan sparepart di `routes/v1`.
 - **Pengujian REST Client**: Tambah, lihat, dan cari data, data tidak valid, data duplikat, hapus perangkat yang masih dipakai sparepart, serta penolakan akses Pelanggan ke endpoint khusus Admin.
+- **Unggah Foto** (`f768a7a`, `e72031e`): Paket multer, penyimpanan foto dengan nama acak di folder `uploads/pengaduan`, batas JPG/PNG maksimal 4 MB, dan alamat statis `/uploads`.
+- **Kelola Pengaduan** (`893f2c0`, `194aa60`, `7f92d5c`): Validasi keluhan 10–1000 karakter, buat, lihat, ubah, hapus, dan cari pengaduan, ringkasan per status, cek sparepart, serta analisis. Pelanggan hanya dapat mengakses pengaduan miliknya dan hanya dapat mengubah atau menghapus saat berstatus Diadukan.
+- **Kelola Invoice** (`f99433a`, `6517b0c`, `ec92244`): Validasi biaya dan alasan perubahan, terbitkan invoice dalam transaksi dengan nomor `INV-YYYYMMDD-XXXX` dan salinan nama serta harga, ubah biaya dengan alasan, hapus invoice yang mengembalikan pengaduan ke Diadukan dengan catatan pembatalan, serta pencarian invoice.
+- **Pendaftaran Route** (`bbbe644`): Route pengaduan dan invoice di `routes/v1`.
+- **Validasi Huruf** (`b99a659`): Keluhan, catatan Admin, dan alasan perubahan wajib memuat huruf sehingga isian yang hanya berisi simbol ditolak.
+- **Pengujian REST Client Pengaduan dan Invoice**: Buat pengaduan dengan dan tanpa foto, keluhan terlalu pendek atau tanpa huruf, penolakan Admin membuat pengaduan, ringkasan per status, cek sparepart, invoice ganda, ubah pengaduan yang sudah dianalisis, alasan perubahan yang tidak cukup, ubah dan hapus invoice, serta analisis Perlu Cek Langsung.
