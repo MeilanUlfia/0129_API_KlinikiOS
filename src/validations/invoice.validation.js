@@ -23,6 +23,7 @@ exports.terbitkan = (req, res, next) => {
   if (idLayanan === null || idLayanan < 1) return tolak(res, 'Layanan wajib dipilih');
   if (cekBiaya(res, biayaJasa, hargaSparepart)) return;
   if (catatan.length > 500) return tolak(res, 'Catatan Admin maksimal 500 karakter');
+  if (catatan && !/[A-Za-z]/.test(catatan)) return tolak(res, 'Catatan Admin harus memuat huruf');
 
   req.body = {
     id_pengaduan: idPengaduan,
@@ -43,6 +44,7 @@ exports.ubah = (req, res, next) => {
   if (cekBiaya(res, biayaJasa, hargaSparepart)) return;
   if (!alasan) return tolak(res, 'Alasan perubahan wajib diisi');
   if (alasan.length < 10 || alasan.length > 500) return tolak(res, 'Alasan perubahan harus 10–500 karakter');
+  if (!/[A-Za-z]/.test(alasan)) return tolak(res, 'Alasan perubahan harus memuat huruf');
 
   req.body = { biaya_jasa: biayaJasa, harga_sparepart: hargaSparepart, alasan_perubahan: alasan };
   next();

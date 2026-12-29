@@ -19,6 +19,7 @@ exports.simpan = (req, res, next) => {
   if (keluhan.length < 10 || keluhan.length > 1000) {
     return tolakDanHapusFoto(req, res, 'Keluhan harus 10–1000 karakter');
   }
+  if (!/[A-Za-z]/.test(keluhan)) return tolakDanHapusFoto(req, res, 'Keluhan harus memuat huruf');
 
   req.body = {
     id_perangkat: idPerangkat,
@@ -54,6 +55,7 @@ exports.analisis = (req, res, next) => {
     if (!idLayanan) return tolak(res, 'Layanan wajib dipilih');
   }
   if (catatan.length > 500) return tolak(res, 'Catatan Admin maksimal 500 karakter');
+  if (catatan && !/[A-Za-z]/.test(catatan)) return tolak(res, 'Catatan Admin harus memuat huruf');
 
   req.body = { status, id_layanan: idLayanan, catatan_admin: catatan || null };
   next();
