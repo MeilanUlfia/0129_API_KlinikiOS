@@ -48,7 +48,7 @@ class InvoiceService {
       await koneksi.beginTransaction();
 
       const [pengaduan] = await koneksi.query(
-        `SELECT a.id_pengaduan, a.id_perangkat, p.nama_model
+        `SELECT a.id_pengaduan, a.id_perangkat, a.status, p.nama_model
            FROM pengaduan a JOIN perangkat p ON p.id_perangkat = a.id_perangkat
           WHERE a.id_pengaduan = ? FOR UPDATE`,
         [data.id_pengaduan]
@@ -57,6 +57,9 @@ class InvoiceService {
 
       const [sudahAda] = await koneksi.query('SELECT id_invoice FROM invoice WHERE id_pengaduan = ?', [data.id_pengaduan]);
       if (sudahAda.length > 0) throw buatError(409, 'Pengaduan ini sudah memiliki invoice');
+      if (pengaduan[0].status !== 'Diadukan') {
+        throw buatError(409, 'Invoice hanya dapat diterbitkan dari pengaduan berstatus Diadukan');
+      }
 
       const [layanan] = await koneksi.query('SELECT nama_layanan FROM layanan WHERE id_layanan = ?', [data.id_layanan]);
       if (layanan.length === 0) throw buatError(404, 'Layanan tidak ditemukan');
