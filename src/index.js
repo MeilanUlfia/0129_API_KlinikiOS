@@ -1,9 +1,12 @@
 const express = require('express');
+const path = require('path');
 const pool = require('./config/database');
 const routes = require('./routes/v1');
 
 const app = express();
 app.use(express.json());
+// Foto pengaduan dapat dibuka melalui alamat /uploads/pengaduan/nama-berkas
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 app.use('/api/v1', routes);
 
 const PORT = process.env.PORT;
