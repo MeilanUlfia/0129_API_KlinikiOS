@@ -163,10 +163,19 @@ class PengaduanService {
 
   // Menyimpan hasil analisis Tidak Bisa Ditangani atau Perlu Cek Langsung
   static async analisis(id, data) {
-    await this.cekBelumAdaInvoice(id);
+    const pengaduan = await this.cekBelumAdaInvoice(id);
     if (data.id_layanan) {
       const [layanan] = await pool.query('SELECT id_layanan FROM layanan WHERE id_layanan = ?', [data.id_layanan]);
       if (layanan.length === 0) throw buatError(404, 'Layanan tidak ditemukan');
+
+      // Tidak Bisa Ditangani hanya untuk kombinasi perangkat dan layanan yang belum memiliki sparepart
+      const [sparepart] = await pool.query(
+        'SELECT id_sparepart FROM sparepart WHERE id_perangkat = ? AND id_layanan = ?',
+        [pengaduan.id_perangkat, data.id_layanan]
+      );
+      if (sparepart.length > 0) {
+        throw buatError(409, 'Sparepart tersedia sehingga pengaduan tidak dapat ditetapkan Tidak Bisa Ditangani');
+      }
     }
     await pool.query(
       'UPDATE pengaduan SET status = ?, id_layanan = ?, catatan_admin = ? WHERE id_pengaduan = ?',
