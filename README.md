@@ -97,10 +97,10 @@ REST API untuk aplikasi **Klinik iOS: Aplikasi Pengaduan Kerusakan dan Estimasi 
 | PUT | `/pengaduan/:id` | Mengubah pengaduan berstatus Diadukan, termasuk ganti atau hapus foto | Ya (Pelanggan) |
 | DELETE | `/pengaduan/:id` | Menghapus pengaduan berstatus Diadukan | Ya (Pelanggan) |
 | GET | `/pengaduan/:id/cek-sparepart` | Cek sparepart untuk perangkat pengaduan dan query `id_layanan` | Ya (Admin) |
-| PUT | `/pengaduan/:id/analisis` | Menetapkan status Tidak Bisa Ditangani atau Perlu Cek Langsung | Ya (Admin) |
+| PUT | `/pengaduan/:id/analisis` | Menetapkan status Tidak Bisa Ditangani (jika sparepart tidak tersedia) atau Perlu Cek Langsung | Ya (Admin) |
 | GET | `/invoice` | Daftar invoice, query `cari` (nomor invoice atau nama pelanggan) | Ya (Admin) |
 | GET | `/invoice/:id` | Detail invoice; Pelanggan hanya miliknya | Ya |
-| POST | `/invoice` | Menerbitkan invoice dan mengubah status menjadi Bisa Ditangani | Ya (Admin) |
+| POST | `/invoice` | Menerbitkan invoice dari pengaduan berstatus Diadukan dan mengubah status menjadi Bisa Ditangani | Ya (Admin) |
 | PUT | `/invoice/:id` | Mengubah biaya invoice dengan alasan perubahan | Ya (Admin) |
 | DELETE | `/invoice/:id` | Menghapus invoice dan mengembalikan status ke Diadukan | Ya (Admin) |
 
@@ -142,4 +142,5 @@ Berikut adalah linimasa pengembangan REST API Klinik iOS berdasarkan riwayat git
 - **Kelola Invoice** (`f99433a`, `6517b0c`, `ec92244`): Validasi biaya dan alasan perubahan, terbitkan invoice dalam transaksi dengan nomor `INV-YYYYMMDD-XXXX` dan salinan nama serta harga, ubah biaya dengan alasan, hapus invoice yang mengembalikan pengaduan ke Diadukan dengan catatan pembatalan, serta pencarian invoice.
 - **Pendaftaran Route** (`bbbe644`): Route pengaduan dan invoice di `routes/v1`.
 - **Validasi Huruf** (`b99a659`): Keluhan, catatan Admin, dan alasan perubahan wajib memuat huruf sehingga isian yang hanya berisi simbol ditolak.
+- **Penyesuaian Aturan Analisis dan Invoice** (`67c3d2f`, `c22fc31`): Invoice hanya dapat diterbitkan dari pengaduan berstatus Diadukan, dan status Tidak Bisa Ditangani ditolak jika sparepart untuk perangkat dan layanan tersebut tersedia.
 - **Pengujian REST Client Pengaduan dan Invoice**: Buat pengaduan dengan dan tanpa foto, keluhan terlalu pendek atau tanpa huruf, penolakan Admin membuat pengaduan, ringkasan per status, cek sparepart, invoice ganda, ubah pengaduan yang sudah dianalisis, alasan perubahan yang tidak cukup, ubah dan hapus invoice, serta analisis Perlu Cek Langsung.
