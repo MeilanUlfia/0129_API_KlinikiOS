@@ -129,6 +129,10 @@ Berikut adalah linimasa pengembangan REST API Klinik iOS berdasarkan riwayat git
 - **Autentikasi** (`a6fcf6e`, `3d3856d`, `866c74a`, `1a342c9`, `89e8108`, `0f18cf5`): Registrasi, login, refresh token, logout, profil, middleware token dan peran, serta seeder akun Admin.
 - **Validasi Registrasi** (`50611f9`): Nama lengkap hanya boleh berisi huruf dan spasi, spasi berlebih dirapikan, dan format email diperketat agar sama dengan aplikasi Android.
 
+### 🗓️ Minggu 7 (21 – 27 Desember 2026)
+
+- **Dokumentasi Progress** (`bda1832`): README API diperbarui dengan progress validasi registrasi. Pengerjaan minggu ini berfokus pada navigasi dan pengujian autentikasi di aplikasi Android ([0129_KlinikiOS](https://github.com/MeilanUlfia/0129_KlinikiOS)), yang memakai endpoint autentikasi dari repo ini.
+
 ### 🗓️ Minggu 8 (28 Desember 2026 – 3 Januari 2027)
 
 - **Fungsi Bantu Bersama** (`0388677`): Folder `utils` berisi fungsi pembuat error, perapian teks, pemeriksaan id, aturan nama data master, dan pola pencarian.
